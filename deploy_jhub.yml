@@ -23,6 +23,6 @@
   tasks:
     - name: Print Jupyterhub URLs
       ansible.builtin.debug:
-        msg: 
-        - "Website: https://{{ host_domain }}"
-        - "Keycloak: https://keycloak.{{ base_domain }}/realms/jupyter/protocol/openid-connect/auth?client_id=security-admin-console"
+        msg:
+          - "Website: https://{{ host_domain }}"
+          - "Keycloak: https://keycloak.{{ base_domain }}/realms/jupyter/protocol/openid-connect/auth?client_id=security-admin-console"
