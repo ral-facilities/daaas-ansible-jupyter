@@ -1,4 +1,13 @@
 ---
+- name: Activate Bootstrap
+  hosts: localhost
+  gather_facts: true
+  vars_files:
+    - group_vars/all.yaml
+    - "group_vars/{{ env }}.yaml"
+  roles:
+    - load_openstack
+
 - name: Deploy JupyterHub
   hosts: bootstrap # Kubectl is configured from this machine
   gather_facts: true
@@ -10,6 +19,8 @@
   roles:
     - check_cluster
     - deploy_longhorn
+    - role: deploy_keycloak
+      when: authentication_method == "keycloak"
     - deploy_jupyterhub
     - role: gpu_sharing
       when: gpu_profiles is defined
@@ -19,6 +30,8 @@
       when: manila.required
 
   tasks:
-    - name: Print Jupyterhub URL
+    - name: Print Jupyterhub URLs
       ansible.builtin.debug:
-        msg: "http://{{ host_domain }}"
+        msg:
+          - "Website: https://{{ host_domain }}"
+          - "Keycloak: https://keycloak.{{ base_domain }}/realms/jupyter/protocol/openid-connect/auth?client_id=security-admin-console"
